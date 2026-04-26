@@ -1,0 +1,45 @@
+# pip install -r requirements.txt
+
+# Base ----------------------------------------
+matplotlib>=3.2.2
+numpy>=1.18.5
+opencv-python-headless>=4.1.2  # use headless build to avoid libGL dependency on servers/containers
+Pillow>=7.1.2
+PyYAML>=5.3.1
+requests>=2.23.0
+scipy>=1.4.1
+setuptools>=65.5.1  # for pkg_resources used in utils/general.py
+torch>=1.7.0
+torchvision>=0.8.1
+tqdm>=4.41.0
+
+# Logging -------------------------------------
+tensorboard>=2.4.1
+# wandb
+
+# Plotting ------------------------------------
+pandas>=1.1.4
+seaborn>=0.11.0
+
+# Export --------------------------------------
+# coremltools>=4.1  # CoreML export
+# onnx>=1.9.0  # ONNX export
+# onnxruntime>=1.8.0  # ONNX Runtime inference (CPU)
+# onnxruntime-gpu>=1.8.0  # ONNX Runtime inference (GPU, choose one of CPU/GPU package)
+# onnx-simplifier>=0.3.6  # ONNX simplifier
+# scikit-learn==0.19.2  # CoreML quantization
+# tensorflow>=2.4.1  # TFLite export
+# tensorflowjs>=3.9.0  # TF.js export
+# openvino-dev  # OpenVINO export
+
+# Extras --------------------------------------
+# albumentations>=1.0.3
+# flask>=2.0.0  # REST API: utils/flask_rest_api/restapi.py
+# ipython>=8.0.0  # notebook utilities
+# psutil>=5.9.0  # system info in utils/notebook_init
+# pafy>=0.5.5  # YouTube stream source support
+# youtube_dl==2020.12.2  # required by pafy in utils/datasets.py
+# Cython  # for pycocotools https://github.com/cocodataset/cocoapi/issues/172
+# pycocotools>=2.0  # COCO mAP
+# roboflow
+thop  # FLOPs computation

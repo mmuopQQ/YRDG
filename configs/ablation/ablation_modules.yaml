@@ -1,0 +1,29 @@
+modules:
+  p2_head: false
+  wbifpn: false
+  af_head: false
+  tal_assign: false
+  dfl_qfl: false
+  selective_attention: false
+
+  # Optional compatibility switches.
+  iou_loss: false
+  repconv: false
+
+train:
+  data: data/MyShip3200.yaml
+  hyp: data/hyps/hyp.scratch-low.yaml
+  epochs: 500
+  batch_size: 224
+  imgsz: 640
+  device: 0,1,2,3,4,5,6
+  workers: 8
+  nproc_per_node: 7
+
+runtime:
+  plan_csv: configs/ablation/ablation_plan.csv
+  generated_model_dir: configs/model/generated
+  generated_hyp_dir: configs/hyp/generated
+  run_project: runs/v22
+  logs_dir: logs/v22
+  output_dir: outputs/v22

@@ -1,0 +1,223 @@
+nc: 1
+ch: 3
+depth_multiple: 1.0
+width_multiple: 1.0
+anchors:
+- - 5
+  - 6
+  - 8
+  - 14
+  - 15
+  - 11
+- - 10
+  - 13
+  - 16
+  - 30
+  - 33
+  - 23
+- - 30
+  - 61
+  - 62
+  - 45
+  - 59
+  - 119
+- - 116
+  - 90
+  - 156
+  - 198
+  - 373
+  - 326
+backbone:
+- - -1
+  - 1
+  - Conv
+  - - 32
+    - 6
+    - 2
+    - 2
+- - -1
+  - 1
+  - ODConv_3rd
+  - - 128
+    - 3
+    - 2
+    - 2
+- - -1
+  - 1
+  - C3
+  - - 64
+- - -1
+  - 1
+  - Conv
+  - - 128
+    - 3
+    - 2
+- - -1
+  - 2
+  - C3
+  - - 128
+- - -1
+  - 1
+  - Conv
+  - - 256
+    - 3
+    - 2
+- - -1
+  - 1
+  - ConvNextBlock
+  - - 256
+    - 256
+    - 9
+    - 7
+- - -1
+  - 1
+  - Conv
+  - - 512
+    - 3
+    - 2
+- - -1
+  - 1
+  - C3
+  - - 512
+- - -1
+  - 1
+  - SPPF
+  - - 512
+    - 5
+head:
+- - -1
+  - 1
+  - Conv
+  - - 256
+    - 1
+    - 1
+- - -1
+  - 1
+  - nn.Upsample
+  - - null
+    - 2
+    - nearest
+- - - -1
+    - 6
+  - 1
+  - Concat
+  - - 1
+- - -1
+  - 1
+  - C3
+  - - 256
+    - false
+- - -1
+  - 1
+  - Conv
+  - - 128
+    - 1
+    - 1
+- - -1
+  - 1
+  - nn.Upsample
+  - - null
+    - 2
+    - nearest
+- - - -1
+    - 4
+  - 1
+  - Concat
+  - - 1
+- - -1
+  - 1
+  - C3
+  - - 128
+    - false
+- - -1
+  - 1
+  - Conv
+  - - 64
+    - 1
+    - 1
+- - -1
+  - 1
+  - nn.Upsample
+  - - null
+    - 2
+    - nearest
+- - - -1
+    - 2
+  - 1
+  - Concat
+  - - 1
+- - -1
+  - 1
+  - C3
+  - - 64
+    - false
+- - -1
+  - 1
+  - Conv
+  - - 64
+    - 3
+    - 2
+- - - -1
+    - 18
+  - 1
+  - Concat
+  - - 1
+- - -1
+  - 1
+  - C3
+  - - 128
+    - false
+- - -1
+  - 1
+  - Conv
+  - - 128
+    - 3
+    - 2
+- - - -1
+    - 14
+  - 1
+  - Concat
+  - - 1
+- - -1
+  - 1
+  - C3
+  - - 256
+    - false
+- - -1
+  - 1
+  - Conv
+  - - 256
+    - 3
+    - 2
+- - - -1
+    - 10
+  - 1
+  - Concat
+  - - 1
+- - -1
+  - 1
+  - C3
+  - - 512
+    - false
+- - - 21
+    - 24
+    - 27
+    - 30
+  - 1
+  - Detect
+  - - nc
+    - anchors
+reg_max: 0
+anchor_free: false
+ablation_modules:
+  p2_head: 1
+  wbifpn: 0
+  af_head: 0
+  tal_assign: 1
+  dfl_qfl: 0
+  selective_attention: 0
+  bifpn: 0
+  decoupled_head: 0
+  attention: 0
+  iou_loss: 0
+  repconv: 0
